@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerem Ataç — Yapay Zekâ, Görüntü İşleme ve Yazılım Portfolyosu</title>
+  <meta name="description" content="Kerem Ataç — MEF Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi (Veri Bilimi & Yapay Zekâ Yan Dal). Kurumsal AI/RAG, görüntü işleme ve optik arayüz tasarımı." />
+  <meta property="og:title" content="Kerem Ataç — AI, Görüntü İşleme & Ürün Mühendisliği" />
+  <meta property="og:description" content="Aura Liquid Glass, ExSLM, FlowReID, KargoVision, Yeelight Studio ve Baykuş AI — Orbital Kadran ile keşfet." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Zero-CLS Frame-1 Polarity & Dimension Hydration (Default: Dark, TR, Vitrin) */
+    (function () {
+      try {
+        var p = localStorage.getItem("ka_polarity");
+        if (p === "light") document.documentElement.setAttribute("data-polarity", "light");
+        else document.documentElement.setAttribute("data-polarity", "dark");
+        var dim = localStorage.getItem("ka_locked_hue");
+        if (dim) document.documentElement.style.setProperty("--seed-h", dim);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-view="work" data-depth="showcase">
+  <!-- Ambient Atmospheric Stage + Living Bokeh Particles -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-secondary"></div>
+    <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="film-grain"></div>
+  </div>
+  <div class="header-backdrop" aria-hidden="true"></div>
+
+  <!-- Perry Wang × Apple Liquid Glass Top Bar -->
+  <header class="site-header">
+    <a href="#chapter-0" class="brand-lockup" id="brand-home">
+      <span class="brand-name">Kerem Ataç</span>
+      <span class="brand-sub" data-i18n="brandSub">Bilgisayar Mühendisliği · AI &amp; Ürün</span>
+    </a>
+
+    <nav class="nav-segment liquid-glass" aria-label="Ana Görünüm" id="nav-segment">
+      <span class="nav-seg-topglow" id="nav-topglow" aria-hidden="true"></span>
+      <span class="nav-seg-pill" id="nav-pill" aria-hidden="true"></span>
+      <button type="button" class="nav-seg-btn" data-view-target="work" aria-pressed="true" data-i18n="navWork">İşler</button>
+      <button type="button" class="nav-seg-btn" data-view-target="info" aria-pressed="false" data-i18n="navInfo">Hakkımda</button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="depth-switch liquid-glass" role="group" aria-label="Detay Seviyesi">
+        <button type="button" class="depth-btn" data-depth-target="showcase" aria-pressed="true" data-i18n="depthShowcase">Vitrin</button>
+        <button type="button" class="depth-btn" data-depth-target="tech" aria-pressed="false" data-i18n="depthTech">Teknik</button>
+      </div>
+
+      <button type="button" class="icon-pill liquid-glass" id="lang-toggle" title="Dil değiştir / Switch language">TR</button>
+      <button type="button" class="icon-pill liquid-glass" id="cmdk-trigger" title="Komut Paleti (Ctrl+K)">⌘K</button>
+
+      <button type="button" class="icon-pill icon-only liquid-glass" id="sound-toggle" aria-pressed="true" title="Kadran sesi / Dial sound">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+          <path id="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" opacity="1" />
+        </svg>
+      </button>
+
+      <button type="button" class="icon-pill icon-only liquid-glass" id="polarity-toggle" title="Karanlık / Açık tema">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SIGNATURE 3D SCULPTED SAPPHIRE / LIQUID GLASS ORBITAL DIAL -->
+  <aside class="orbital-rail" aria-label="Orbital Bölüm Kadranı">
+    <div class="dial-halo" aria-hidden="true"></div>
+    <div class="dial-wheel-wrap" id="dial-wheel" role="slider" aria-label="Bölümler arası dönen kadran" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" tabindex="0">
+      <div class="dial-disc"></div>
+      <svg class="dial-ticks-svg" id="dial-ticks-svg" viewBox="0 0 464 464" aria-hidden="true"></svg>
+    </div>
+    <div class="dial-notch" aria-hidden="true"></div>
+    <div class="dial-labels" id="dial-labels"></div>
+    <div class="dial-stepper">
+      <button type="button" class="step-btn liquid-glass" id="dial-prev" title="Önceki bölüm (↑)" aria-label="Önceki bölüm">▲</button>
+      <button type="button" class="step-btn liquid-glass" id="dial-next" title="Sonraki bölüm (↓)" aria-label="Sonraki bölüm">▼</button>
+      <span class="dial-hint-label" data-i18n="dialHint">Kaydır · ↑↓</span>
+    </div>
+  </aside>
+
+  <!-- Mobile / Tablet Floating Bottom Liquid Glass Dock -->
+  <nav class="mobile-dock liquid-glass" aria-label="Bölüm Seçici" id="mobile-dock">
+    <div class="mobile-dock-scroll" id="mobile-dock-scroll"></div>
+  </nav>
+
+  <!-- MAIN PAGE SHELL -->
+  <div class="page-shell">
+
+    <!-- ==================== VIEW 1: WORK ==================== -->
+    <main class="work-view" id="work-view">
+
+      <!-- CHAPTER 00: OVERVIEW HERO -->
+      <section class="chapter hero-chapter" id="chapter-0" data-chapter-id="overview" data-hue="214">
+        <div class="hero-top-row">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="heroEyebrow">İstanbul · Bahar 2027 Tam Zamanlı Müsait</span>
+          </span>
+          <span class="live-clock tabular" id="ist-clock">IST --:--:--</span>
+        </div>
+
+        <h1 class="display-title hero-title" data-i18n-html="heroTitle">
+          Net gören sistemler ve <span class="serif-glow">sakin arayüzler</span> kuruyorum.
+        </h1>
+
+        <p class="hero-lead" data-i18n-html="heroLead">
+          <strong>MEF Üniversitesi</strong> Bilgisayar Mühendisliği 4. sınıf öğrencisiyim (Veri Bilimi &amp; Yapay Zekâ yan dalı tamamlandı).
+          <strong>Türkiye İş Bankası MasterClass</strong> ve <strong>Microsoft Türkiye</strong> deneyimlerimin yanında; gerçek problemler çözen yapay zekâ, görüntü işleme sistemleri ve her gün bizzat kullandığım ürünler geliştiriyorum.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="pill-btn primary" id="hero-start-btn" data-i18n="heroStart">Projeleri Keşfet ↓</button>
+          <a href="https://github.com/Kremelim" target="_blank" rel="noopener" class="pill-btn">GitHub ↗</a>
+          <a href="https://linkedin.com/in/kerematac" target="_blank" rel="noopener" class="pill-btn">LinkedIn ↗</a>
+          <button type="button" class="pill-btn" id="copy-email-hero" data-i18n="copyEmail">E-postayı Kopyala</button>
+          <button type="button" class="pill-btn showcase-only" data-depth-target="tech" data-i18n="switchToTech">Teknik Görünüm ↗</button>
+        </div>
+
+        <!-- Category Filter Strip -->
+        <div class="category-bar" role="group" aria-label="Proje Kategorileri">
+          <span class="cat-label" data-i18n="catFilterLabel">Kategori</span>
+          <button type="button" class="cat-pill" data-cat-filter="all" aria-pressed="true">
+            <span data-i18n="catAll">Tümü</span> <span class="cat-count">6</span>
+          </button>
+          <button type="button" class="cat-pill" data-cat-filter="ai" aria-pressed="false">
+            <span data-i18n="catAi">Yapay Zekâ &amp; Veri</span> <span class="cat-count">2</span>
+          </button>
+          <button type="button" class="cat-pill" data-cat-filter="cv" aria-pressed="false">
+            <span data-i18n="catCv">Görüntü İşleme</span> <span class="cat-count">2</span>
+          </button>
+          <button type="button" class="cat-pill" data-cat-filter="product" aria-pressed="false">
+            <span data-i18n="catProduct">Ürün &amp; Arayüz</span> <span class="cat-count">3</span>
+          </button>
+        </div>
+
+        <!-- Technical KPI Strip (Visible in Teknik mode) -->
+        <div class="kpi-strip tech-only">
+          <div class="kpi-cell glass-card">
+            <div class="kpi-val tabular">%92.2</div>
+            <div class="kpi-label" data-i18n="kpi1">ExSLM Recall@5 · 0/39 yetki sızıntısı</div>
+          </div>
+          <div class="kpi-cell glass-card">
+            <div class="kpi-val tabular">44.1 FPS</div>
+            <div class="kpi-label" data-i18n="kpi2">FlowReID MOT17 · −%8.5 kimlik kaybı</div>
+          </div>
+          <div class="kpi-cell glass-card">
+            <div class="kpi-val tabular">%99.4</div>
+            <div class="kpi-label" data-i18n="kpi3">KargoVision YOLO11s-OBB mAP@50</div>
+          </div>
+          <div class="kpi-cell glass-card">
+            <div class="kpi-val" data-i18n="kpi4Val">Yayında</div>
+            <div class="kpi-label" data-i18n="kpi4">Baykuş AI Chrome Web Store · 210K ETL</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 01: AURA NEW TAB -->
+      <section class="chapter" id="chapter-aura" data-chapter-id="aura" data-hue="202">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="auraEyebrow">Chrome Eklentisi · Liquid Expressive UI</span></span>
+          <h2 class="display-title chapter-title">Aura — <span class="serif-glow">Liquid Glass New Tab.</span></h2>
+          <p class="chapter-desc showcase-only" data-i18n="auraDescShort">
+            Chrome'un standart yeni sekme ekranını beğenmediğim için kendi günlük çalışma alanımı sıfırdan tasarladım. Canlı medya kontrolü, odak zamanlayıcısı, hızlı arama ve seçilen duvara göre tüm cam tonlarını otomatik ayarlayan dinamik tema motoruyla çalışıyor. Aşağıdan temaları canlı deneyebilirsin.
+          </p>
+          <p class="chapter-desc tech-only" data-i18n="auraDescTech">
+            Sıfır framework ile yazılmış Chrome Manifest V3 eklentisi (v3.2.1): 4 katmanlı Apple Liquid Glass, OKLCH --seed-h dinamik renk motoru, native Popover &amp; View Transitions API, Zero-CLS Frame-1 hidrasyonu ve ~%0 boşta CPU.
+          </p>
+          <div class="chapter-meta-row">
+            <span class="metric-chip" data-i18n="auraBadge1">5 Dinamik Tema</span>
+            <span class="metric-chip" data-i18n="auraBadge2">Aktif Günlük Kullanım</span>
+            <span class="metric-chip tech-only">Zero-CLS · ~0% Idle CPU</span>
+            <span class="stack-chip tech-only">Chrome MV3</span>
+            <span class="stack-chip tech-only">CSS @layer</span>
+            <span class="stack-chip tech-only">OKLCH</span>
+          </div>
+        </div>
+
+        <div class="stage-tilt-wrap">
+          <div class="media-stage glass-card" data-stage="aura">
+            <div class="browser-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span id="aura-caption">AURA v3.2.1 // VOLKANİK KIYI — OKYANUS CAMI</span>
+              <a href="https://github.com/Kremelim/aura-newtab" target="_blank" rel="noopener" style="color: var(--accent);">GitHub ↗</a>
+            </div>
+
+            <div class="media-viewport ratio-wide" id="aura-viewport">
+              <img class="stage-img active" data-slot="a" src="./assets/aura-volcanic.webp" alt="Aura Liquid Glass Yeni Sekme eklentisi" loading="eager" data-lightbox />
+              <img class="stage-img" data-slot="b" alt="" aria-hidden="true" data-lightbox />
+              <div class="stage-sheen" aria-hidden="true"></div>
+
+              <div class="hotspot align-left" style="left: 66%; top: 47%;" data-hotspot>
+                <button type="button" class="hotspot-dot" aria-label="Optik cam detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="auraTip1">
+                  <strong>4 KATMANLI OPTİK CAM</strong>
+                  Buzlu arka plan, kenar ışık yansıması ve imleci takip eden parlama; okuma alanını bulandırmadan derinlik verir.
+                </div>
+              </div>
+              <div class="hotspot" style="left: 34%; top: 89%;" data-hotspot>
+                <button type="button" class="hotspot-dot" aria-label="Alt dock detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="auraTip2">
+                  <strong>CANLI MEDYA &amp; ODAK DOCK'U</strong>
+                  Açık sekmelerdeki müziği kontrol eder, notlar ve Pomodoro zamanlayıcıyı tek cam çubukta toplar.
+                </div>
+              </div>
+
+              <button type="button" class="zoom-hint" data-zoom-stage="aura" data-i18n="expandBtn">Büyüt ⤢</button>
+              <div class="loop-bar" aria-hidden="true"><div class="loop-bar-fill"></div></div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="swatch-group" role="group" aria-label="Aura Temaları">
+                <button type="button" class="mode-chip" data-aura-theme="volcanic" aria-pressed="true">
+                  <span class="swatch-dot" style="background: #38bdf8;"></span>Volkanik Kıyı
+                </button>
+                <button type="button" class="mode-chip" data-aura-theme="runway" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #fb7185;"></span>Yağmurlu Pist
+                </button>
+                <button type="button" class="mode-chip" data-aura-theme="noir" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #60a5fa;"></span>Noir Bulutlar
+                </button>
+                <button type="button" class="mode-chip" data-aura-theme="studio" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #a78bfa;"></span>Design Studio
+                </button>
+                <button type="button" class="mode-chip" data-aura-theme="focus" aria-pressed="false">
+                  <span class="swatch-dot" style="background: #34d399;"></span>Odak Modu
+                </button>
+              </div>
+              <div class="stage-right-actions">
+                <button type="button" class="loop-btn" data-loop-toggle="aura" aria-pressed="true" title="Otomatik geçişi duraklat / devam ettir">⏸ Oto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: EXSLM -->
+      <section class="chapter" id="chapter-exslm" data-chapter-id="exslm" data-hue="216">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="exslmEyebrow">Kurum İçi Türkçe RAG · Bitirme Projesi · Ara 2026</span></span>
+          <h2 class="display-title chapter-title" data-i18n-html="exslmTitle">ExSLM — <span class="serif-glow">verisi dışarı çıkmayan yapay zekâ.</span></h2>
+          <p class="chapter-desc showcase-only" data-i18n="exslmDescShort">
+            Hassas kurumsal belgelerin tek bir yerel sunucudan dışarı çıkmadan aranıp cevaplanmasını sağlayan Türkçe RAG platformu. Yazım hatalı sorularda bile doğru belgeyi bulur, yanıtın yanına kaynak PDF'i açıp ilgili satırları sarı vurgular ve rol yetkisi olmayan belgeleri tamamen gizler.
+          </p>
+          <p class="chapter-desc tech-only" data-i18n="exslmDescTech">
+            Tek bir 24 GB NVIDIA L4 GPU üzerinde çalışan on-premise Türkçe RAG: Docling + MinerU 2.5 OCR, BGE-M3 + Türkçe BM25 + cross-encoder reranker, Qdrant exact int8 RBAC (0/39 sızıntı), çoklu yerel model yönlendirme ve 654 soruluk çift hakem değerlendirme paketi.
+          </p>
+          <div class="chapter-meta-row">
+            <span class="metric-chip" data-i18n="exslmBadge1">PDF Satır Vurgulama</span>
+            <span class="metric-chip" data-i18n="exslmBadge2">0/39 Yetki Sızıntısı</span>
+            <span class="metric-chip tech-only">%92.2 Recall@5</span>
+            <span class="metric-chip tech-only">1.56s p95 TTFT</span>
+            <span class="metric-chip tech-only">346+ Test</span>
+            <span class="stack-chip tech-only">Qdrant int8</span>
+            <span class="stack-chip tech-only">BGE-M3 + TR BM25</span>
+            <span class="stack-chip tech-only">vLLM</span>
+          </div>
+        </div>
+
+        <div class="stage-tilt-wrap">
+          <div class="media-stage glass-card" data-stage="exslm">
+            <div class="browser-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span id="exslm-stage-caption">EXSLM // PDF KAYNAK VURGULAMALI SOHBET · YEREL RAG YANITI</span>
+              <a href="https://github.com/Kremelim/exslm-turkish-rag-architecture" target="_blank" rel="noopener" style="color: var(--accent);">GitHub ↗</a>
+            </div>
+
+            <div class="media-viewport ratio-wide" id="exslm-viewport">
+              <img class="stage-img active" data-slot="a" src="./assets/exslm-chat.webp" alt="ExSLM PDF kaynak vurgulamalı sohbet arayüzü" loading="lazy" data-lightbox />
+              <img class="stage-img" data-slot="b" alt="" aria-hidden="true" data-lightbox />
+              <div class="stage-sheen" aria-hidden="true"></div>
+
+              <div class="hotspot align-left" style="left: 74%; top: 48%;" data-hotspot data-signal="1">
+                <button type="button" class="hotspot-dot" aria-label="Kaynak doğrulama sinyali"></button>
+                <div class="hotspot-tip" data-i18n-html="exslmTip1">
+                  <strong>SİNYAL 01 · CANLI KAYNAK VURGULAMA</strong>
+                  Yanıt her zaman [1] belge referansına bağlanır ve sağdaki PDF görünümünde ilgili satırlar otomatik işaretlenir.
+                </div>
+              </div>
+              <div class="hotspot" style="left: 44%; top: 43%;" data-hotspot>
+                <button type="button" class="hotspot-dot" aria-label="Yazım hatası toleransı detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="exslmTip2">
+                  <strong>YAZIM HATASI TOLERANSI</strong>
+                  "hangi harcaamalar srket tarafinddan gerri odenmez" gibi bozuk sorgularda bile doğru maddeyi hatasız yakalar.
+                </div>
+              </div>
+
+              <button type="button" class="zoom-hint" data-zoom-stage="exslm" data-i18n="expandBtn">Büyüt ⤢</button>
+              <div class="loop-bar" aria-hidden="true"><div class="loop-bar-fill"></div></div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="swatch-group" role="group" aria-label="ExSLM ekranları">
+                <button type="button" class="mode-chip" data-exslm-view="chat" aria-pressed="true" data-i18n="exslmTabChat">PDF Sohbet</button>
+                <button type="button" class="mode-chip" data-exslm-view="promptlab" aria-pressed="false">Prompt Lab</button>
+                <button type="button" class="mode-chip" data-exslm-view="docs" aria-pressed="false" data-i18n="exslmTabDocs">Belgeler &amp; RBAC</button>
+                <button type="button" class="mode-chip" data-exslm-view="models" aria-pressed="false" data-i18n="exslmTabModels">Model Seçimi</button>
+                <button type="button" class="mode-chip" data-exslm-view="login" aria-pressed="false" data-i18n="exslmTabLogin">Güvenli Giriş</button>
+                <button type="button" class="mode-chip tech-only" data-exslm-view="arch" aria-pressed="false" data-i18n="exslmTabArch">Sistem Mimarisi</button>
+                <button type="button" class="mode-chip tech-only" data-exslm-view="chart" aria-pressed="false" data-i18n="exslmTabChart">Recall Grafiği</button>
+              </div>
+              <div class="stage-right-actions">
+                <button type="button" class="loop-btn" data-loop-toggle="exslm" aria-pressed="true" title="Otomatik geçişi duraklat / devam ettir">⏸ Oto</button>
+                <button type="button" class="tech-teaser-btn showcase-only" data-depth-target="tech" data-i18n="openAblationInline">Ablasyon &amp; Mimari ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep Tech Only: Interactive 440-Query Retrieval Ablation Lab -->
+        <div class="lab-panel glass-card tech-only" id="exslm-lab-panel">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ablationTitle">İnteraktif Ablasyon Laboratuvarı (440 Rol Filtreli Sorgu · Recall@5)</span></span>
+          <div id="exslm-ablation-list"></div>
+          <div class="ablation-note" id="exslm-ablation-note"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: FLOWREID -->
+      <section class="chapter" id="chapter-flowreid" data-chapter-id="flowreid" data-hue="38">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="flowEyebrow">Çoklu Kamera Görüntü İşleme · Ara 2026</span></span>
+          <h2 class="display-title chapter-title" data-i18n-html="flowTitle">FlowReID — <span class="serif-glow">kalabalıkta kesintisiz takip.</span></h2>
+          <p class="chapter-desc showcase-only" data-i18n="flowDescShort">
+            Kalabalık kameralarda kişileri gerçek zamanlı tespit edip takip eden, sanal kapıdan geçenleri sayan ve kameraya çarpma/kayma olduğunda otomatik fark eden görüntü işleme sistemi. Farklı kameralar arasında geçiş yaparak canlı çıktıları inceleyebilirsin.
+          </p>
+          <p class="chapter-desc tech-only" data-i18n="flowDescTech">
+            RF-DETR@768 + BoT-SORT + OSNet-x1.0 tracklet birleştirme hattı (44.1 FPS, −%8.5 IDSW, 0.813 Gate F1), ORB+RANSAC kamera kayma koruması (0.09 px MAE) ve Market-1501 üzerinde 3-seed ViT-B/16 vs. OSNet gecikme tersine dönüşü (B=1 vs B=64) çalışması.
+          </p>
+          <div class="chapter-meta-row">
+            <span class="metric-chip" data-i18n="flowBadge1">44.1 FPS Gerçek Zamanlı</span>
+            <span class="metric-chip" data-i18n="flowBadge2">Kamera Kayma Koruması</span>
+            <span class="metric-chip tech-only">−8.5% IDSW</span>
+            <span class="metric-chip tech-only">93.78% ViT R1</span>
+            <span class="stack-chip tech-only">PyTorch</span>
+            <span class="stack-chip tech-only">RF-DETR</span>
+            <span class="stack-chip tech-only">BoT-SORT</span>
+            <span class="stack-chip tech-only">NiceGUI</span>
+          </div>
+        </div>
+
+        <div class="stage-tilt-wrap">
+          <div class="media-stage glass-card" data-stage="flow">
+            <div class="browser-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span id="flow-cam-caption">CAM-02 // MOT17-04 · 20 TAKİP · SANAL KAPI SAYIMI</span>
+              <a href="https://github.com/Kremelim/comp482-flowreid" target="_blank" rel="noopener" style="color: var(--accent);">GitHub ↗</a>
+            </div>
+
+            <div class="media-viewport" id="flow-viewport">
+              <div class="poi-reticle" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="poi-badge" id="flow-poi-badge">CAM-02 // MOT17-04 · 20</div>
+              <img class="stage-img active" data-slot="a" src="./assets/flowreid-cam2.webp" alt="FlowReID MOT17 takip ve sanal kapı çıktısı" loading="lazy" data-lightbox />
+              <img class="stage-img" data-slot="b" alt="" aria-hidden="true" data-lightbox />
+              <div class="stage-sheen" aria-hidden="true"></div>
+
+              <div class="hotspot" style="left: 28%; top: 44%;" data-hotspot data-signal="2">
+                <button type="button" class="hotspot-dot" aria-label="Sanal kapı detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="flowTip1">
+                  <strong>SİNYAL 02 · SANAL KAPI &amp; AYAK ÇAPASI</strong>
+                  Kişilerin ayak noktası izlenerek kalabalık örtüşmelerinde çift sayım önlenir.
+                </div>
+              </div>
+              <div class="hotspot align-left" style="left: 72%; top: 56%;" data-hotspot>
+                <button type="button" class="hotspot-dot" aria-label="Kamera koruma detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="flowTip2">
+                  <strong>KAMERA KAYMA KORUMASI</strong>
+                  Kamera açısı milimetrik bile oynasa (0.09 px) sistem bunu fark edip hatalı sayımı durdurur.
+                </div>
+              </div>
+
+              <button type="button" class="zoom-hint" data-zoom-stage="flow" data-i18n="expandBtn">Büyüt ⤢</button>
+              <div class="loop-bar" aria-hidden="true"><div class="loop-bar-fill"></div></div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="swatch-group" role="group" aria-label="Kamera seçimi">
+                <button type="button" class="mode-chip" data-flow-cam="cam2" aria-pressed="true">CAM-02 · MOT17-04</button>
+                <button type="button" class="mode-chip" data-flow-cam="cam1" aria-pressed="false">CAM-01 · MOT17-02</button>
+                <button type="button" class="mode-chip" data-flow-cam="cam3" aria-pressed="false">CAM-03 · MOT17-09</button>
+                <button type="button" class="mode-chip tech-only" data-flow-cam="pareto" aria-pressed="false">Pareto Grafiği</button>
+              </div>
+              <div class="stage-right-actions">
+                <button type="button" class="loop-btn" data-loop-toggle="flow" aria-pressed="true" title="Otomatik geçişi duraklat / devam ettir">⏸ Oto</button>
+                <button type="button" class="tech-teaser-btn showcase-only" data-depth-target="tech" data-i18n="openBatchInline">GPU Benchmark'ı aç ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep Tech Only: Batch=1 vs Batch=64 Latency Inversion Lab -->
+        <div class="inversion-box glass-card tech-only">
+          <div class="inversion-head">
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="invTitle">Batch=1 vs Batch=64 Hız Tersine Dönüşü (Market-1501 · L4 bf16)</span></span>
+            <div class="swatch-group" role="group" aria-label="Batch boyutu">
+              <button type="button" class="mode-chip" data-batch-mode="b1" aria-pressed="true" data-i18n="batchB1">Batch = 1 (Tekli)</button>
+              <button type="button" class="mode-chip" data-batch-mode="b64" aria-pressed="false" data-i18n="batchB64">Batch = 64 (Kalabalık)</button>
+            </div>
+          </div>
+          <div class="inversion-bars" id="flow-inversion-bars"></div>
+          <p class="chapter-desc" style="font-size: 0.82rem;" id="flow-inversion-note"></p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: KARGOVISION & TR ADDRESS NORM -->
+      <section class="chapter" id="chapter-kargo" data-chapter-id="kargo" data-hue="152">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="kargoEyebrow">Gerçek Hayat Görüntü İşleme &amp; Adres Otomasyonu</span></span>
+          <h2 class="display-title chapter-title" data-i18n-html="kargoTitle">KargoVision — <span class="serif-glow">yığın içindeki her paketi görmek.</span></h2>
+          <p class="chapter-desc showcase-only" data-i18n="kargoDescShort">
+            E-ticaret kargo çıkışlarında onlarca paketi tek fotoğraftan sayan, yamuk etiketleri okuyup aynı alıcıya giden paketleri otomatik birleştiren özel eğitilmiş görme aracı. Yanındaki Adres Normalizasyon Stüdyosu ise dağınık WhatsApp mesajlarını temizleyip termal barkod etiketi basıyor.
+          </p>
+          <p class="chapter-desc tech-only" data-i18n="kargoDescTech">
+            Kendi topladığım kargo veri setiyle fine-tune edilmiş YOLO11s-OBB (1024 px + SAHI, %99.37 mAP@50, %98.15 Recall), 4-köşe perspektif düzeltme + yerel OCR + 4-sinyalli alıcı eşleştirme ve sıfır kişisel veri çıkışlı (971/972 maskeleme) Zebra ZPL / MyDHL+ stüdyosu.
+          </p>
+          <div class="chapter-meta-row">
+            <span class="metric-chip" data-i18n="kargoBadge1">%99.4 Etiket Tespiti</span>
+            <span class="metric-chip" data-i18n="kargoBadge2">%100 Yerel Gizlilik</span>
+            <span class="metric-chip tech-only">YOLO11s-OBB + SAHI</span>
+            <span class="stack-chip tech-only">OpenCV</span>
+            <span class="stack-chip tech-only">Zebra ZPL</span>
+          </div>
+        </div>
+
+        <div class="stage-tilt-wrap">
+          <div class="media-stage glass-card" data-stage="kargo">
+            <div class="browser-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span id="kargo-caption">KARGOVISION AI // TOPLU ETİKET TESPİTİ &amp; OTOMATİK BİRLEŞTİRME</span>
+              <span style="display: inline-flex; gap: 12px;">
+                <a href="https://github.com/Kremelim/kargo-vision" target="_blank" rel="noopener" style="color: var(--accent);">KargoVision ↗</a>
+                <a href="https://github.com/Kremelim/tr-address-norm" target="_blank" rel="noopener" style="color: var(--ink-soft);">AddressNorm ↗</a>
+              </span>
+            </div>
+
+            <div class="media-viewport ratio-wide" id="kargo-viewport">
+              <div class="poi-reticle" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <img class="stage-img active" data-slot="a" src="./assets/kargovision-ui.webp" alt="KargoVision toplu kargo tespit arayüzü" loading="lazy" data-lightbox />
+              <img class="stage-img" data-slot="b" alt="" aria-hidden="true" data-lightbox />
+              <div class="stage-sheen" aria-hidden="true"></div>
+
+              <div class="hotspot" style="left: 33%; top: 52%;" data-hotspot data-signal="3">
+                <button type="button" class="hotspot-dot" aria-label="YOLO tespit detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="kargoTip1">
+                  <strong>SİNYAL 03 · AÇILI ETİKET OKUMA</strong>
+                  Farklı açılardaki kargo etiketlerini döndürerek düzeltir ve yerel olarak okur (%99.37 mAP@50).
+                </div>
+              </div>
+              <div class="hotspot align-left" style="left: 76%; top: 74%;" data-hotspot>
+                <button type="button" class="hotspot-dot" aria-label="Birleştirme detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="kargoTip2">
+                  <strong>AYNI ALICI BİRLEŞTİRME (GRP-01)</strong>
+                  Aynı kişiye ait birden fazla paketi otomatik gruplayıp karışık gönderimleri engeller.
+                </div>
+              </div>
+
+              <button type="button" class="zoom-hint" data-zoom-stage="kargo" data-i18n="expandBtn">Büyüt ⤢</button>
+              <div class="loop-bar" aria-hidden="true"><div class="loop-bar-fill"></div></div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="swatch-group" role="group" aria-label="KargoVision ekranları">
+                <button type="button" class="mode-chip" data-kargo-view="detect" aria-pressed="true" data-i18n="kargoTabDet">Tespit Stüdyosu</button>
+                <button type="button" class="mode-chip" data-kargo-view="dup" aria-pressed="false" data-i18n="kargoTabDup">Tekrar &amp; Eşleştirme</button>
+                <button type="button" class="mode-chip" data-kargo-view="zpl" aria-pressed="false" data-i18n="kargoTabZpl">Adres &amp; Zebra ZPL</button>
+              </div>
+              <div class="stage-right-actions">
+                <button type="button" class="loop-btn" data-loop-toggle="kargo" aria-pressed="true" title="Otomatik geçişi duraklat / devam ettir">⏸ Oto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 05: YEELIGHT STUDIO -->
+      <section class="chapter" id="chapter-yeelight" data-chapter-id="yeelight" data-hue="24">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="yeeEyebrow">Masaüstü Uygulaması · Akıllı Aydınlatma &amp; Ses</span></span>
+          <h2 class="display-title chapter-title" data-i18n-html="yeeTitle">Yeelight Studio — <span class="serif-glow">odadaki ışığı kodlamak.</span></h2>
+          <p class="chapter-desc showcase-only" data-i18n="yeeDescShort">
+            Evimdeki akıllı lambayı Windows üzerinden telefon açmadan yönetmek için geliştirdiğim masaüstü stüdyosu. Bilgisayarda çalan müziğin ritmine göre canlı ışık tepkisi veriyor, ekrandaki baskın renklere göre Ambilight oluşturuyor ve gün döngüsüne göre ışık tonunu ayarlıyor.
+          </p>
+          <p class="chapter-desc tech-only" data-i18n="yeeDescTech">
+            Electron + Node.js ile çift protokol LAN kontrolü (SSDP/TCP + şifreli MiIO yedeği), mikrofon gerektirmeyen Windows WASAPI loopback FFT ses işleme (AGC + 18 FPS akış) ve 21:9 sinema şeridi algılayan algısal Ekran Ambilight motoru.
+          </p>
+          <div class="chapter-meta-row">
+            <span class="metric-chip" data-i18n="yeeBadge1">Canlı Müzik Tepkisi</span>
+            <span class="metric-chip" data-i18n="yeeBadge2">Ekran Ambilight</span>
+            <span class="metric-chip tech-only">WASAPI FFT · 18 FPS</span>
+            <span class="stack-chip tech-only">Electron</span>
+            <span class="stack-chip tech-only">SSDP/TCP + MiIO</span>
+          </div>
+        </div>
+
+        <div class="stage-tilt-wrap">
+          <div class="media-stage glass-card" data-stage="yee">
+            <div class="browser-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span id="yee-caption">YEELIGHT STUDIO // CANLI SES ORTAM IŞIĞI · WASAPI FFT</span>
+              <a href="https://github.com/Kremelim/yeelight-studio" target="_blank" rel="noopener" style="color: var(--accent);">GitHub ↗</a>
+            </div>
+
+            <div class="media-viewport" id="yee-viewport">
+              <img class="stage-img active" data-slot="a" src="./assets/yeelight-fft.webp" alt="Yeelight Studio Windows uygulaması" loading="lazy" data-lightbox />
+              <img class="stage-img" data-slot="b" alt="" aria-hidden="true" data-lightbox />
+              <div class="stage-sheen" aria-hidden="true"></div>
+              <div class="hotspot align-left" style="left: 72%; top: 34%;" data-hotspot>
+                <button type="button" class="hotspot-dot" aria-label="Ses senkronu detayı"></button>
+                <div class="hotspot-tip" data-i18n-html="yeeTip1">
+                  <strong>MİKROFONSUZ SES SENKRONU</strong>
+                  Oda gürültüsünden etkilenmeden doğrudan Windows sistem sesini dinleyip lambaya yumuşak ışık geçişi gönderir.
+                </div>
+              </div>
+              <button type="button" class="zoom-hint" data-zoom-stage="yee" data-i18n="expandBtn">Büyüt ⤢</button>
+              <div class="loop-bar" aria-hidden="true"><div class="loop-bar-fill"></div></div>
+            </div>
+            <div class="ambilight-bar" id="yee-ambilight-bar" aria-hidden="true"></div>
+
+            <div class="stage-controls">
+              <div class="swatch-group" role="group" aria-label="Yeelight Modları">
+                <button type="button" class="mode-chip" data-yee-mode="fft" aria-pressed="true" data-i18n="yeeTabFft">Ses Işığı</button>
+                <button type="button" class="mode-chip" data-yee-mode="ambilight" aria-pressed="false">Ambilight</button>
+                <button type="button" class="mode-chip" data-yee-mode="control" aria-pressed="false" data-i18n="yeeTabCtrl">Işık Kontrolü</button>
+                <button type="button" class="mode-chip" data-yee-mode="scenes" aria-pressed="false" data-i18n="yeeTabScene">Sahneler</button>
+              </div>
+              <div class="stage-right-actions">
+                <button type="button" class="loop-btn" data-loop-toggle="yee" aria-pressed="true" title="Otomatik geçişi duraklat / devam ettir">⏸ Oto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 06: BAYKUŞ & DİĞER YAYINLANMIŞ PROJELER -->
+      <section class="chapter" id="chapter-more" data-chapter-id="more" data-hue="268">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="moreEyebrow">Chrome Web Store · AR Vizyon · Veri Platformları</span></span>
+          <h2 class="display-title chapter-title" data-i18n-html="moreTitle">Yayında olanlar ve <span class="serif-glow">diğer projeler.</span></h2>
+          <p class="chapter-desc" id="shipped-desc" data-i18n-html="shippedDescBaykus">
+            <strong>Chrome Web Store'da yayında:</strong> Okuduğun web sayfasını, seçili metni veya PDF'i tek tıkla Gemini'ye taşıyan tarayıcı yan panel asistanı. Kişisel verileri (TCKN, IBAN, kart, API anahtarı) tarayıcıdan çıkmadan önce yerel olarak maskeler.
+          </p>
+        </div>
+
+        <div class="stage-tilt-wrap">
+          <div class="media-stage glass-card" data-stage="shipped">
+            <div class="browser-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span id="shipped-caption">BAYKUŞ AI // CHROME WEB STORE'DA YAYINDA · YEREL KVKK MASKELEME</span>
+              <a id="shipped-link" href="https://chromewebstore.google.com/detail/bayku%C5%9F-%E2%80%93-smart-browser-as/hgehlmlofnodpmjnhdgngefpljfcagpp" target="_blank" rel="noopener" style="color: var(--accent);" data-i18n="baykusLink">Chrome Web Store ↗</a>
+            </div>
+
+            <div class="media-viewport ratio-editorial" id="shipped-viewport">
+              <img class="stage-img active" data-slot="a" src="./assets/baykus-panel.webp" alt="Baykuş AI Chrome Web Store yan panel eklentisi" loading="lazy" data-lightbox />
+              <img class="stage-img" data-slot="b" alt="" aria-hidden="true" data-lightbox />
+              <div class="stage-sheen" aria-hidden="true"></div>
+              <button type="button" class="zoom-hint" data-zoom-stage="shipped" data-i18n="expandBtn">Büyüt ⤢</button>
+              <div class="loop-bar" aria-hidden="true"><div class="loop-bar-fill"></div></div>
+            </div>
+
+            <div class="stage-controls">
+              <div class="swatch-group" role="group" aria-label="Diğer projeler">
+                <button type="button" class="mode-chip" data-shipped-tab="baykus" aria-pressed="true" data-i18n="moreTabBaykus">Baykuş · Chrome Store</button>
+                <button type="button" class="mode-chip" data-shipped-tab="sudoku" aria-pressed="false">SudokuScan AR</button>
+                <button type="button" class="mode-chip" data-shipped-tab="traffic" aria-pressed="false" data-i18n="moreTabTraffic">İstanbul Trafik Analizi</button>
+              </div>
+              <div class="stage-right-actions">
+                <button type="button" class="loop-btn" data-loop-toggle="shipped" aria-pressed="true" title="Otomatik geçişi duraklat / devam ettir">⏸ Oto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shipped-summary-grid">
+          <div class="mini-story-card glass-card">
+            <h4>InclassLLMPlatform</h4>
+            <p data-i18n="mini1">Ders içi yapay zekâ asistanlı öğrenme platformu (FastAPI + PostgreSQL/Supabase, 5 kişilik Scrum ekibi).</p>
+            <a href="https://github.com/InclassLLMPlatform/Main" target="_blank" rel="noopener">InclassLLMPlatform/Main ↗</a>
+          </div>
+          <div class="mini-story-card glass-card">
+            <h4>Omnichannel Live-Commerce Agent</h4>
+            <p data-i18n="mini2">WhatsApp, Instagram ve TikTok mesajlarından otomatik sipariş yöneten Cloudflare Workers + D1 ajanı.</p>
+            <span style="font-family: var(--font-mono); font-size: 0.71rem; color: var(--ink-muted);" data-i18n="privateBuild">Özel Ticari Proje</span>
+          </div>
+          <div class="mini-story-card glass-card">
+            <h4>Oracle Payroll Engine</h4>
+            <p data-i18n="mini3">Tetikleyiciler, paketler ve veri bütünlüğü kurallarıyla tasarlanmış 3NF Oracle PL/SQL bordro sistemi.</p>
+            <a href="https://github.com/Kremelim/Payroll-Management-System" target="_blank" rel="noopener">Payroll-Management-System ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER ??: AFTER HOURS SECRET VAULT -->
+      <section class="chapter" id="chapter-vault" data-chapter-id="vault" data-hue="46">
+        <div class="chapter-head">
+          <span class="eyebrow"><span class="eyebrow-dot" style="background: var(--warn);"></span><span data-i18n="vaultEyebrow">?? — Kadran Sonu · Keşif Kasası</span></span>
+          <h2 class="display-title chapter-title" data-i18n-html="vaultTitle">Şartnamenin <span class="serif-glow">ötesinde.</span></h2>
+        </div>
+
+        <div class="vault-card glass-card" id="vault-card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="display: inline-flex; align-items: center; gap: 12px;">
+              <div class="signal-dots" id="signal-dots" aria-label="Yakalanan sinyaller">
+                <span class="signal-dot" data-dot="1"></span>
+                <span class="signal-dot" data-dot="2"></span>
+                <span class="signal-dot" data-dot="3"></span>
+              </div>
+              <span class="eyebrow" id="vault-status-text">0 / 3 SİNYAL YAKALANDI</span>
+            </div>
+            <button type="button" class="pill-btn" id="vault-quick-unlock" data-i18n="vaultUnlockBtn">Kasayı Aç</button>
+          </div>
+
+          <div id="vault-locked-body">
+            <p class="chapter-desc" style="max-width: 64ch;" data-i18n-html="vaultLockedCopy">
+              Detayları fark edenler için küçük bir sürpriz: <strong>ExSLM</strong>, <strong>FlowReID</strong> ve <strong>KargoVision</strong> görsellerindeki 3 parlayan sinyal noktasını yakala — ya da <strong>⌘K</strong>'ya <em>Person of Interest</em>, <em>Doctor Who</em>, <em>One Piece</em>, <em>Dexter</em> veya <em>Rick &amp; Morty</em>'den gizli bir kelime yaz; OKLCH Atmosfer Kilidi ve Mühendislik Kuralları açılsın.
+            </p>
+          </div>
+
+          <div class="vault-unlocked" id="vault-unlocked-body" hidden>
+            <p class="chapter-desc" style="max-width: 64ch;" data-i18n-html="vaultUnlockedCopy">
+              <strong>Erişim Açıldı.</strong> Aşağıdan sevdiğim dizilerden ilham alan OKLCH atmosfer tonlarından birini tüm siteye kilitleyebilir veya kod yazarken sadık kaldığım 5 temel kurala göz atabilirsin.
+            </p>
+
+            <div>
+              <span class="eyebrow" style="margin-bottom: 12px;"><span class="eyebrow-dot"></span><span data-i18n="dimTitle">OKLCH Atmosfer Kilidi (Seçtiğin Ton Tüm Siteye Uygulanır)</span></span>
+              <div class="dimension-grid" id="dimension-grid">
+                <button type="button" class="dim-pill" data-dim-hue="auto" aria-pressed="true"><span class="swatch-dot" style="background: #94a3b8;"></span><span data-i18n="dimAuto">Otomatik (Kadranı İzle)</span></button>
+                <button type="button" class="dim-pill" data-dim-hue="46" aria-pressed="false"><span class="swatch-dot" style="background: #fbbf24;"></span>Admin Amber · PoI</button>
+                <button type="button" class="dim-pill" data-dim-hue="235" aria-pressed="false"><span class="swatch-dot" style="background: #60a5fa;"></span>TARDIS Cobalt · Who</button>
+                <button type="button" class="dim-pill" data-dim-hue="190" aria-pressed="false"><span class="swatch-dot" style="background: #2dd4bf;"></span>Grand Line · One Piece</button>
+                <button type="button" class="dim-pill" data-dim-hue="148" aria-pressed="false"><span class="swatch-dot" style="background: #34d399;"></span>C-137 · Rick &amp; Morty</button>
+                <button type="button" class="dim-pill" data-dim-hue="18" aria-pressed="false"><span class="swatch-dot" style="background: #f87171;"></span>Slide Crimson · Dexter</button>
+                <button type="button" class="dim-pill" data-dim-hue="210" aria-pressed="false"><span class="swatch-dot" style="background: #cbd5e1;"></span>Valhalla Frost · Vikings</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow" style="margin-bottom: 12px;"><span class="eyebrow-dot"></span><span data-i18n="rulesTitle">The Code — 5 Mühendislik Kuralım</span></span>
+              <div class="code-rules" id="code-rules"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span data-i18n="footerLeft">© 2026 Kerem Ataç · İstanbul'da el yapımı</span>
+          <span data-i18n="footerRight">Sıfır framework · Liquid Expressive UI · Sonraki rota: Bahar 2027</span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: INFO ==================== -->
+    <section class="info-view" id="info-view" hidden aria-label="Hakkımda ve Deneyim">
+      <div class="info-hero">
+        <span class="eyebrow"><span class="eyebrow-dot white"></span><span data-i18n="infoAboutEyebrow">Hakkımda</span></span>
+        <h1 class="display-title" data-i18n-html="infoTitle">
+          Yapay zekâ sistemlerini <span class="serif-glow">sakin bir hassasiyetle</span> tasarlıyorum.
+        </h1>
+      </div>
+
+      <div class="info-prose-grid">
+        <div class="info-prose" data-i18n-html="infoProse"></div>
+        <div class="info-snapshot glass-card" id="info-snapshot"></div>
+      </div>
+
+      <div>
+        <span class="eyebrow" style="margin-bottom: 18px;"><span class="eyebrow-dot white"></span><span data-i18n="infoExpEyebrow">Deneyim &amp; Eğitim</span></span>
+        <div class="exp-list" id="exp-list"></div>
+      </div>
+
+      <div>
+        <span class="eyebrow" style="margin-bottom: 18px;"><span class="eyebrow-dot white"></span><span data-i18n="infoStackEyebrow">Çekirdek Teknoloji Yığını</span></span>
+        <div class="stack-table" id="stack-table"></div>
+      </div>
+
+      <div>
+        <span class="eyebrow" style="margin-bottom: 18px;"><span class="eyebrow-dot white"></span><span data-i18n="infoContactEyebrow">İletişim</span></span>
+        <div class="hero-cta-row">
+          <button type="button" class="pill-btn primary" id="copy-email-info" data-i18n="copyEmailFull">atack@mef.edu.tr Kopyala</button>
+          <a href="mailto:atack@mef.edu.tr" class="pill-btn" data-i18n="openMail">Mail Uygulamasını Aç ↗</a>
+          <a href="https://github.com/Kremelim" target="_blank" rel="noopener" class="pill-btn">GitHub ↗</a>
+          <a href="https://linkedin.com/in/kerematac" target="_blank" rel="noopener" class="pill-btn">LinkedIn ↗</a>
+          <a href="https://chromewebstore.google.com/detail/bayku%C5%9F-%E2%80%93-smart-browser-as/hgehlmlofnodpmjnhdgngefpljfcagpp" target="_blank" rel="noopener" class="pill-btn">Baykuş Chrome Store ↗</a>
+        </div>
+      </div>
+
+      <footer class="site-footer" style="max-width: none;">
+        <span>© 2026 Kerem Ataç · İstanbul</span>
+        <button type="button" style="color: var(--accent);" data-view-target="work" data-i18n="backToWork">← Orbital Kadrana Dön</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- COMMAND PALETTE (⌘K / Ctrl+K) -->
+  <dialog class="glass-dialog" id="cmdk-dialog" aria-label="Komut Paleti">
+    <div class="cmdk-shell liquid-glass-smoked">
+      <div class="cmdk-input-row">
+        <span style="font-family: var(--font-mono); color: var(--ink-muted); font-size: 0.85rem;">⌘K</span>
+        <input type="text" class="cmdk-input" id="cmdk-input" placeholder="Bölüme atla, Vitrin/Teknik değiştir, dil seç veya gizli şifre gir…" autocomplete="off" />
+        <button type="button" class="icon-pill" id="cmdk-close" style="height: 26px; font-size: 0.68rem;">ESC</button>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
+      <div class="cmdk-foot">
+        <span data-i18n="cmdkNav">↑↓ Gezin · ↵ Seç</span>
+        <span data-i18n="cmdkHint">İpucu: "finch", "tardis" veya "logpose" dene</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FULL-RES IMAGE LIGHTBOX -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Görsel Önizleme">
+    <div class="lightbox-shell liquid-glass-smoked">
+      <img class="lightbox-img" id="lightbox-img" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption">Önizleme</span>
+        <button type="button" class="pill-btn" id="lightbox-close" style="height: 30px; font-size: 0.74rem;" data-i18n="closeEsc">Kapat (ESC)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TACTILE TOAST -->
+  <div class="toast liquid-glass" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
